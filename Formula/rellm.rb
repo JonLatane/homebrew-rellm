@@ -5,9 +5,9 @@
 class Rellm < Formula
   desc "Rellm federated social server"
   homepage "https://github.com/jonlatane/rellm"
-  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261129224432-b282f31/rellm-0.5.554-20261129224432-b282f31-macos-arm64.tar.gz"
-  sha256 "eddf2d275fd415ffed1f21e7b735532fc0b295e39c0d7f4dde148511fbc88d5d"
-  version "0.5.554-20261129224432-b282f31"
+  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261130154047-cb6a17e/rellm-0.5.554-20261130154047-cb6a17e-macos-arm64.tar.gz"
+  sha256 "3eed23c7e6ad5d1a49c1dc26d112c7ccb08c4328f442823d463f17ab7c64e820"
+  version "0.5.554-20261130154047-cb6a17e"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
@@ -84,7 +84,7 @@ class Rellm < Formula
                   local_object_storage_start local_object_storage_create local_object_storage_delete
                   delete_expired_tokens delete_unowned_media sync_sources update_user_counts generate_embeddings convert_media_sizes renew_market_subscriptions generate_link_preview_images regenerate_link_preview_images_for_post
                   calculate_server_media_usage calculate_server_object_storage_usage
-                  set_permission delete_link_preview_images disable_cdn_grpc free_all_cluster_resources
+                  set_permission ci_cleanup delete_link_preview_images disable_cdn_grpc free_all_cluster_resources
                   to_db_id to_proto_id grpcurl
                   deploy
                   completion
@@ -224,6 +224,10 @@ class Rellm < Formula
                 
                     set_permission           Grant/revoke a global permission for a user by username
                                              e.g.: rellm set_permission <my_admin_username> admin on
+                    ci_cleanup               Delete leftover throwaway users (ci_author_*/ci_tagee_*, CI password, older than 30
+                                             minutes) from the end-to-end simulation videos, with their posts and events. Also runs
+                                             every 30 minutes as a background job.
+                                             Options: --dry-run, --all (any age), --older-than-minutes N
                     delete_link_preview_images
                                              Delete generated preview images, e.g. to force regeneration
                     disable_cdn_grpc         Disable the experimental gRPC CDN settings, as an "escape hatch" in case you
@@ -514,6 +518,10 @@ class Rellm < Formula
                 # Admin tools
                 set_permission() {
                   _rellm_exec_bin set_permission "$@"
+                }
+                
+                ci_cleanup() {
+                  _rellm_exec_bin ci_cleanup "$@"
                 }
                 
                 delete_link_preview_images() {
