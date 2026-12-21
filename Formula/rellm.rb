@@ -5,9 +5,9 @@
 class Rellm < Formula
   desc "Rellm federated social server"
   homepage "https://github.com/jonlatane/rellm"
-  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261221001100-d9570f1/rellm-0.5.554-20261221001100-d9570f1-macos-arm64.tar.gz"
-  sha256 "bd1716077417e267612f4ee12d5f16e792d208ec5f1a2be2c11a98e0b9243e65"
-  version "0.5.554-20261221001100-d9570f1"
+  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261221155845-7c96978/rellm-0.5.554-20261221155845-7c96978-macos-arm64.tar.gz"
+  sha256 "7c37d6d10906d97e9908e0809e4d3bdc66b24bdd7f9e61e679f743e5cefc6788"
+  version "0.5.554-20261221155845-7c96978"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
@@ -259,6 +259,8 @@ class Rellm < Formula
                                              add_email_domain and their remove_* counterparts).
                                              --confirm <namespace> works in place of CONFIRM=<namespace> (for the
                                              destructive targets that ask you to retype the namespace).
+                                             --team-id <id> / --brand <brand> work in place of TEAMID=/BRAND= (for
+                                             native_app_links: which native apps may open this server's links).
                                              (So to make a dry run, spell it --dry-run, not -n.)
                 
                                              Viewing logs (see "Viewing Logs" in deploys/README.md); they all take
@@ -613,7 +615,7 @@ class Rellm < Formula
                     if [ "$prev" = "-n" ] || [ "$prev" = "--namespace" ]; then
                       COMPREPLY=( $(compgen -W "$(rellm --list-namespaces)" -- "$cur") )
                     elif [ "${cur#-}" != "$cur" ]; then
-                      COMPREPLY=( $(compgen -W "-n --namespace --domain --confirm --tail --lines" -- "$cur") )
+                      COMPREPLY=( $(compgen -W "-n --namespace --domain --confirm --team-id --brand --tail --lines" -- "$cur") )
                     else
                       COMPREPLY=( $(compgen -W "$(rellm --list-deploy-targets)" -- "$cur") )
                     fi
@@ -641,7 +643,7 @@ class Rellm < Formula
                     fi
                     if [[ ${words[CURRENT]} == -* ]]; then
                       local -a flags
-                      flags=('-n:Kubernetes namespace' '--namespace:Kubernetes namespace' '--domain:Domain, for the *_domain targets' '--confirm:Retype the namespace to confirm a destructive target' '--tail:Follow logs' '--lines:Limit logs to the last N lines per pod')
+                      flags=('-n:Kubernetes namespace' '--namespace:Kubernetes namespace' '--domain:Domain, for the *_domain targets' '--confirm:Retype the namespace to confirm a destructive target' '--team-id:Apple App ID Prefix, for native_app_links' '--brand:Name only this brand app, for native_app_links' '--tail:Follow logs' '--lines:Limit logs to the last N lines per pod')
                       _describe 'flag' flags
                       return
                     fi
