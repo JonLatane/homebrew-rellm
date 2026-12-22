@@ -5,9 +5,9 @@
 class Rellm < Formula
   desc "Rellm federated social server"
   homepage "https://github.com/jonlatane/rellm"
-  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261222172030-91b34b6/rellm-0.5.554-20261222172030-91b34b6-macos-arm64.tar.gz"
-  sha256 "3313c81d6ba524b767bdfc76e8f506732d67fb02e2383fbd004567dffb232787"
-  version "0.5.554-20261222172030-91b34b6"
+  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261222181704-ea1317a/rellm-0.5.554-20261222181704-ea1317a-macos-arm64.tar.gz"
+  sha256 "cf7a10f77dd19ec0caa98cfaa811a75d8206b72b2df19c1c4789ed3cae8c135c"
+  version "0.5.554-20261222181704-ea1317a"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
@@ -246,6 +246,10 @@ class Rellm < Formula
                                              (https://github.com/fullstorydev/grpcurl)
                 
                   Deployment (requires `make` -- manage your own Kubernetes cluster):
+                
+                    deploy set_backend_version <version> -n <ns>
+                                             Run a given release in a namespace (-n rellm-storage for the
+                                             cluster's embedding service). <TAB> lists versions, newest first.
                 
                     deploy <targets...>      Run `make` targets from the bundled deploys/Makefile, e.g.:
                                                rellm deploy create_external_backend NAMESPACE=my_namespace
@@ -582,6 +586,13 @@ class Rellm < Formula
                   _rellm_deploys_list_namespaces
                 }
                 
+                # Used by `completion`'s version completion for `rellm deploy set_backend_version`.
+                _rellm_deploy_versions() {
+                  [ -f "$_rellm_deploys_dir/distributables.sh" ] || return 0
+                  . "$_rellm_deploys_dir/distributables.sh"
+                  _rellm_deploys_list_versions
+                }
+                
                 environment() {
                   cat "$RELLM_ENV"
                 }
@@ -616,6 +627,11 @@ class Rellm < Formula
                       COMPREPLY=( $(compgen -W "$(rellm --list-namespaces)" -- "$cur") )
                     elif [ "${cur#-}" != "$cur" ]; then
                       COMPREPLY=( $(compgen -W "-n --namespace --domain --confirm --team-id --brand --tail --lines" -- "$cur") )
+                    elif [[ " ${COMP_WORDS[*]:2:COMP_CWORD-2} " == *" set_backend_version "* &&
+                            ! " ${COMP_WORDS[*]:2:COMP_CWORD-2}" =~ \ v?[0-9] ]]; then
+                      # Newest first; bash before 4.4 (macOS's own) has no nosort and lists them oldest first.
+                      compopt -o nosort 2>/dev/null
+                      COMPREPLY=( $(compgen -W "$(rellm --list-deploy-versions)" -- "$cur") )
                     else
                       COMPREPLY=( $(compgen -W "$(rellm --list-deploy-targets)" -- "$cur") )
                     fi
@@ -645,6 +661,14 @@ class Rellm < Formula
                       local -a flags
                       flags=('-n:Kubernetes namespace' '--namespace:Kubernetes namespace' '--domain:Domain, for the *_domain targets' '--confirm:Retype the namespace to confirm a destructive target' '--team-id:Apple App ID Prefix, for native_app_links' '--brand:Name only this brand app, for native_app_links' '--tail:Follow logs' '--lines:Limit logs to the last N lines per pod')
                       _describe 'flag' flags
+                      return
+                    fi
+                    if (( ${words[(I)set_backend_version]} && ${words[(I)set_backend_version]} < CURRENT )) &&
+                       [[ -z ${(M)words[3,CURRENT-1]:#(v|)<->.*} ]]; then
+                      local -a versions
+                      versions=(${(f)"$(rellm --list-deploy-versions)"})
+                      # -V keeps them in the order given: newest first.
+                      compadd -V versions -l -d versions -X 'version (newest first)' -a versions
                       return
                     fi
                     local -a targets
@@ -693,6 +717,8 @@ class Rellm < Formula
                   _rellm_deploy_targets
                 elif [ "$cmd" = "--list-namespaces" ]; then
                   _rellm_deploy_namespaces
+                elif [ "$cmd" = "--list-deploy-versions" ]; then
+                  _rellm_deploy_versions
                 elif _rellm_is_command "$cmd"; then
                   "$cmd" "$@"
                 else
