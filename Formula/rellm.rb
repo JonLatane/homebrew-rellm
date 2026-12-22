@@ -5,9 +5,9 @@
 class Rellm < Formula
   desc "Rellm federated social server"
   homepage "https://github.com/jonlatane/rellm"
-  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261222181704-ea1317a/rellm-0.5.554-20261222181704-ea1317a-macos-arm64.tar.gz"
-  sha256 "cf7a10f77dd19ec0caa98cfaa811a75d8206b72b2df19c1c4789ed3cae8c135c"
-  version "0.5.554-20261222181704-ea1317a"
+  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261222185642-89c0ac3/rellm-0.5.554-20261222185642-89c0ac3-macos-arm64.tar.gz"
+  sha256 "2b5dfb11cd3ee80f99444573f087569c28f9cb309df8c1038cd641de1dcdf261"
+  version "0.5.554-20261222185642-89c0ac3"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
@@ -247,9 +247,18 @@ class Rellm < Formula
                 
                   Deployment (requires `make` -- manage your own Kubernetes cluster):
                 
+                    deploy update_backend_version -n <ns>
+                                             Update a namespace to the latest release, however it was set up
+                                             (external, internal, central storage, ...). Changes only the image
+                                             tags, so settings and replica counts stay; manifest changes are not
+                                             applied. A newer build already running is left alone, as is one
+                                             whose age can't be told (use set_backend_version for that).
+                
                     deploy set_backend_version <version> -n <ns>
-                                             Run a given release in a namespace (-n rellm-storage for the
-                                             cluster's embedding service). <TAB> lists versions, newest first.
+                                             The same, for a release you name (also to go back; database
+                                             migrations are not undone). <TAB> lists versions, newest first.
+                
+                                             With either, -n rellm-storage updates the cluster's embedding service.
                 
                     deploy <targets...>      Run `make` targets from the bundled deploys/Makefile, e.g.:
                                                rellm deploy create_external_backend NAMESPACE=my_namespace
