@@ -5,9 +5,9 @@
 class Rellm < Formula
   desc "Rellm federated social server"
   homepage "https://github.com/jonlatane/rellm"
-  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261223221549-5b16de3/rellm-0.5.554-20261223221549-5b16de3-macos-arm64.tar.gz"
-  sha256 "fe15a00ea0bc669f597ec1987d8a4fa13126590a4b301c88fc7ddbf56117bbb2"
-  version "0.5.554-20261223221549-5b16de3"
+  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261223233845-7930369/rellm-0.5.554-20261223233845-7930369-macos-arm64.tar.gz"
+  sha256 "0e895c76dde8ed0c164f780ed8b58dc92a1bdc98b7ab129fe6eec78643185534"
+  version "0.5.554-20261223233845-7930369"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
