@@ -5,9 +5,9 @@
 class Rellm < Formula
   desc "Rellm federated social server"
   homepage "https://github.com/jonlatane/rellm"
-  url "https://github.com/jonlatane/rellm/releases/download/v0.5.554-20261224182738-bedb147/rellm-0.5.554-20261224182738-bedb147-macos-arm64.tar.gz"
-  sha256 "8495545a4808ca7a4126a261d59664e6d9750da70d86c7203ec5d520c492512a"
-  version "0.5.554-20261224182738-bedb147"
+  url "https://github.com/jonlatane/rellm/releases/download/v0.5.555-20261224201259-615a692/rellm-0.5.555-20261224201259-615a692-macos-arm64.tar.gz"
+  sha256 "fef4331a58eb4b343849c895e4f3dfa029270927b2d14e7d6477a1c36fbce600"
+  version "0.5.555-20261224201259-615a692"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
@@ -186,6 +186,9 @@ class Rellm < Formula
                                                                      delivery server (27705) used by a
                                                                      Stalwart mail server -- irrelevant to
                                                                      most deploys
+                                             --no-port-8000         Don't serve port 8000, the always-
+                                                                     unencrypted website and API kept for
+                                                                     emergency access
                     jobs                     Run background jobs on a loop (#{opt_libexec}/background_jobs.sh) --
                                              delete_expired_tokens every 2m, delete_unowned_media every 8h,
                                              sync_sources every 1m, update_user_counts every 1h,
